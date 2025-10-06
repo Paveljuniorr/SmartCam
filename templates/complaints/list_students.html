@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h3>All Students</h3>
+  <ul class="list-group">
+    {% for s in students %}<li class="list-group-item">{{ s.name }} — {{ s.code }}</li>{% endfor %}
+  </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Create Student</h3>
+  <form method="post">{% csrf_token %}
+    <div class="mb-3"><input class="form-control" name="name" placeholder="Full name" required></div>
+    <button class="btn btn-primary">Create</button>
+  </form>
+  <hr>
+  <h5>Your created students</h5>
+  <ul class="list-group">
+    {% for s in students %}<li class="list-group-item">{{ s.name }} — {{ s.code }}</li>{% endfor %}
+  </ul>
+</div>
+{% endblock %}

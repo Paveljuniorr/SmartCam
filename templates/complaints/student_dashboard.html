@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card p-3 mb-3">
+        <h4>Welcome, {{ student.name }}</h4>
+        <p class="text-muted">Your code: <strong>{{ student.code }}</strong></p>
+        {% if success %}<div class="alert alert-success">{{ success }}</div>{% endif %}
+        <form method="post">{% csrf_token %}
+         <div class="input-group"><input type="text" id="DepartmentInput" class="input-field" placeholder="Department" readonly></div>
+         <div class="option-label">Department</div>
+         <div class="dropdown-options" id="Department-option"> <div class="Department-option" data-value="HND">HND</div>
+        <div class="Department-option" data-value="BTECH">BTECH</div>
+        <div class="Department-option" data-value="BENG">BENG</div>
+        <div class="input-group" style="margin-top: 30px;"></div>
+        </div>
+  
+          <div class="mb-3"><input class="form-control" name="subject" placeholder="Subject" required></div>
+          <div class="mb-3"><textarea class="form-control" name="description" rows="5" placeholder="Describe your complaint" required></textarea></div>
+          <script>
+            document.addEventListener('DOMcontentLoaded', () => {
+              const inputField = document.getElementById('DepartmentInput');
+              const option = document.querySelectorAll('.Department-option');
+              option.forEach(option =>{
+                option.addEventListener('click', (event) =>{
+                  const DepartmentValue = event.target.getAttribute('data-value');
+                  if (inputField && DepartmentValue){
+                    inputField.value = DepartmentValue;
+                    document.getElementById('Department-option').style.display = 'none';
+                  }
+                });
+              });
+            });
+          </script>
+          <button class="btn btn-success">Send Complaint</button>
+        </form>
+      </div>
+      <div class="card p-3">
+        <h5>Your previous complaints</h5>
+        {% if complaints %}
+          <ul class="list-group list-group-flush">
+            {% for c in complaints %}
+              <li class="list-group-item">
+                <strong>{{ c.subject }}</strong> <span class="badge bg-secondary">{{ c.status }}</span>
+                <div class="small text-muted">{{ c.created_at }}</div>
+                <div>{{ c.description }}</div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted">No complaints yet.</p>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3">
+        <h5>Help & Info</h5>
+        <p class="text-muted">If you have issues obtaining a code, contact your administrator.</p>
+        <a href="{% url 'student_logout' %}" class="btn btn-outline-secondary">Logout</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

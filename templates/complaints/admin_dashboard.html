@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Admin Dashboard</h3>
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card p-3 mb-3">
+        <h5>Create Student</h5>
+        <form method="post" action="{% url 'create_student' %}">{% csrf_token %}
+          <div class="mb-3"><input class="form-control" name="name" placeholder="Student full name" required></div>
+          <button class="btn btn-primary">Create Student</button>
+        </form>
+        {% if new_code %}
+          <div class="alert alert-success mt-2">New student code: <strong>{{ new_code }}</strong></div>
+        {% endif %}
+      </div>
+      <div class="card p-3">
+        <h5>Recent complaints</h5>
+        <ul class="list-group">
+          {% for c in complaints %}
+            <li class="list-group-item">
+              <strong>{{ c.subject }}</strong> by {{ c.student.name }} <span class="badge bg-info">{{ c.status }}</span>
+              <div class="small text-muted">{{ c.created_at }}</div>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h5>All students</h5>
+        <ul class="list-group">
+          {% for s in students %}
+            <li class="list-group-item">{{ s.name }} — {{ s.code }}</li>
+          {% endfor %}
+        </ul>
+        <a href="/admin/" class="btn btn-link mt-2">Django Admin (advanced)</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

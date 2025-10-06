@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card p-4">
+        <h3 class="card-title">Student Login</h3>
+        <P class="text-muted">Enter your name</P>
+        <input type="student-name">
+        <p class="text-muted">Enter your student code given by the administrator.</p>
+        {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+        <form method="post">{% csrf_token %}
+          <div class="mb-3">
+            <input class="form-control" name="code" placeholder="Enter code (e.g. STU-94XZQ)" required>
+          </div>
+          <button class="btn btn-primary">Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
